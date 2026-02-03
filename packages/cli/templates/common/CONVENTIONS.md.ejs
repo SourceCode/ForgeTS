@@ -1,0 +1,35 @@
+# Coding Conventions
+
+## Naming
+- **Files**: kebab-case (e.g., \`user-profile.ts\`)
+- **Classes**: PascalCase (e.g., \`UserProfile\`)
+- **Variables/Functions**: camelCase (e.g., \`fetchData\`)
+- **Constants**: SCREAMING_SNAKE_CASE (e.g., \`MAX_RETRIES\`)
+
+## Quality Standards
+- **Strict Typing**: TypeScript \`strict\` mode is enabled. No \`any\`.
+- **Testing**: 100% test coverage target. all logic must be tested.
+- **Linting**: ESLint + Prettier are enforced.
+
+## Semantic Versioning
+- Follow SemVer 2.0.0.
+- Chore/Fix/Feat commit messages.
+
+<% if (project.type==='react-vite' ) { %>
+    ## Frontend Architecture
+    - \`src/components\`: Reusable UI components
+    - \`src/features\`: Redux slices and feature-specific logic
+    - \`src/hooks\`: Custom React hooks
+    - \`src/utils\`: Helper functions
+
+    ## Styling
+    - Prefer MUI \`Box\` / \`Stack\` for layout.
+    - Use \`sx\` prop or Tailwind classes for overrides.
+    <% } %>
+
+        <% if (project.type==='ts-backend' ) { %>
+            ## Backend Architecture
+            - \`src/\`: Source code including controllers, services, models.
+            - \`tests/\`: Unit and Integration tests mirroring src structure.
+            - \`dist/\`: Compiled code.
+            <% } %>

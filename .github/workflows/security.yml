@@ -1,0 +1,50 @@
+name: NIST Security Compliance
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '30 0 * * 1' # Weekly scan
+
+permissions:
+  contents: read
+
+jobs:
+  security-scan:
+    name: Security & Compliance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      # NIST 800-53 RA-5: Vulnerability Scanning
+      # Using Trivy to scan for vulnerabilities in dependencies and configuration
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'table'
+          exit-code: '1' # Fail the build on critical vulnerabilities
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
+
+      # NIST 800-53 SA-11: Developer Training (Enforcement) & SA-3 sdLC
+      # Enforcing strict linting and type checking as part of the SDLC
+      - name: Enforce Coding Standards (Lint)
+        run: npm run lint
+
+      - name: Enforce Type Safety
+        run: npm run typecheck

@@ -1,0 +1,7 @@
+{
+    "project": {
+        "name": "test-backend-app",
+        "type": "ts-backend",
+        "language": "typescript"
+    }
+}

@@ -1,0 +1,17 @@
+# Quality Assurance Contracts
+
+## Quality Gates
+The following gates must pass for any change:
+
+1. **Lint**: \`npm run lint\`
+2. **Typecheck**: \`npm run typecheck\`
+3. **Test**: \`npm test\`
+4. **Build**: \`npm run build\`
+
+## Observability
+- All errors must be typed and handled.
+- Structural logging is preferred over console.log.
+
+## Security
+- No secrets in code.
+- Dependencies must be pinned.

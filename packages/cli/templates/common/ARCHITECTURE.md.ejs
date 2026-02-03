@@ -1,0 +1,14 @@
+# Architecture & Design
+
+## Overview
+This project structure follows the ForgeTS standard.
+
+## Directory Structure
+- \`src/\`: Source code (logic only)
+- \`tests/\`: Test files (verification only)
+- \`config/\`: Configuration files (static data)
+- \`scripts/\`: Build and maintenance scripts
+
+## Key Invariants
+- **Separation of Concerns**: Logic, Config, and Tests are strictly separated.
+- **Unidirectional Dependencies**: \`src\` should not import from \`tests\` or \`scripts\`.

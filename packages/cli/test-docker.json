@@ -1,0 +1,9 @@
+{
+    "project": {
+        "name": "test-backend-docker",
+        "type": "ts-backend",
+        "language": "typescript",
+        "git": true,
+        "docker": true
+    }
+}

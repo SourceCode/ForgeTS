@@ -1,0 +1,9 @@
+{
+    "project": {
+        "name": "test-frontend-app",
+        "type": "react-vite",
+        "language": "typescript",
+        "git": true,
+        "docker": false
+    }
+}
